@@ -1,16 +1,16 @@
 # Último Destino
 
-Party game cooperativo de corrida funerária, jogado no navegador. Cada dupla dirige o próprio rabecão a toda velocidade pela cidade, seguindo o GPS, e depois carrega o caixão até a cova antes das outras equipes, sem derrubar o defunto e sem a família perceber.
+Party game cooperativo de entregas, jogado no navegador. Cada dupla dirige a própria van a toda velocidade pela cidade, seguindo o GPS, e depois descarrega as encomendas até a varanda da cliente antes das outras equipes. Caixa pequena vai na mão de um; caixa grande só com os dois; a frágil quebra se cair.
 
-**Capítulo 1: Descanse em Paz (mais ou menos)**
+**Capítulo 1: Entrega Expressa**
 
 ## Como jogar
 
 | | Local (mesmo teclado) | Online |
 |---|---|---|
-| Rabecão | `W A S D` ou setas, `Shift` nitro, `Espaço` drift | Motorista dirige, copiloto segura `Shift` pro nitro |
-| Caixão | Jogador 1 `W A S D`, jogador 2 setas | Cada um anda com `W A S D` ou setas |
-| Outros | `R` reinicia, `G` mostra o grafo do GPS | |
+| Van | `W A S D` ou setas, `Shift` nitro, `Espaço` drift | Motorista dirige, copiloto segura `Shift` pro nitro |
+| Caixas | Jogador 1 `W A S D` + `E`, jogador 2 setas + `Enter` | Cada um anda com `W A S D` ou setas e pega com `E` |
+| Outros | `R` reinicia (na entrega, volta pra van), `G` mostra o grafo do GPS | |
 
 ### Corrida online
 1. Em **Corrida online**, clique em **Criar sala**.
@@ -22,7 +22,7 @@ Party game cooperativo de corrida funerária, jogado no navegador. Cada dupla di
 ```
 index.html            página e telas (menu, lobby, HUD, relatório)
 css/style.css         visual
-js/game.js            jogo: cidade, física do rabecão, GPS em grafo, cortejo, corrida
+js/game.js            jogo: cidade, física da van, GPS em grafo, entrega das caixas, corrida
 js/net-supabase.js    salas online (Supabase Realtime: broadcast + presence)
 js/config.js          URL e chave pública do Supabase, prefixo dos canais
 js/vendor/            Three.js r128 e supabase-js 2.45.4 (sem CDN)
@@ -39,8 +39,8 @@ Depois é só abrir `http://localhost:8080`.
 
 ## GPS
 
-A cidade vira um grafo: os vértices são os cruzamentos e as entradas dos becos, e as arestas são os trechos de rua. Ao carregar, o jogo roda Dijkstra a partir do cemitério uma única vez. A rota de qualquer ponto sai projetando o carro na aresta mais próxima e seguindo o "próximo vértice" até o destino.
+A cidade vira um grafo: os vértices são os cruzamentos e as entradas dos becos, e as arestas são os trechos de rua. Ao carregar, o jogo roda Dijkstra a partir da casa da cliente uma única vez. A rota de qualquer ponto sai projetando o carro na aresta mais próxima e seguindo o "próximo vértice" até o destino.
 
 ## Online
 
-Não há servidor de jogo. Cada jogador simula a própria parte (o motorista simula o rabecão, cada carregador simula o próprio boneco) e envia o estado cerca de 10 vezes por segundo pelo Supabase Realtime. Não há banco de dados: o projeto Supabase (compartilhado com outros sistemas) só repassa as mensagens, e cada jogo usa um prefixo próprio nos canais (`jogos:ultimo-destino:`). O trânsito é simulado localmente em cada máquina.
+Não há servidor de jogo. Cada jogador simula a própria parte (o motorista simula a van, cada entregador simula o próprio boneco) e envia o estado cerca de 10 vezes por segundo pelo Supabase Realtime. Não há banco de dados: o projeto Supabase (compartilhado com outros sistemas) só repassa as mensagens, e cada jogo usa um prefixo próprio nos canais (`jogos:ultimo-destino:`). As caixas da dupla têm um número de versão: a versão maior vence, e no empate vale o jogador da vaga menor. O trânsito e o cachorro são simulados localmente em cada máquina.

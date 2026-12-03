@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Último Destino</title>
-<meta name="description" content="Corrida funerária cooperativa: dirija o rabecão a toda velocidade e carregue o caixão em dupla até a cova antes das outras equipes.">
+<meta name="description" content="Corrida de entregas cooperativa: dirija a van a toda velocidade pela cidade e descarregue as encomendas em dupla antes das outras equipes.">
 <meta name="theme-color" content="#2a1838">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1838'/%3E%3Cpath d='M24 8h16l6 16-6 32H24l-6-32z' fill='%23ffb320'/%3E%3Cpath d='M30 18h4v22h-4zM24 24h16v4H24z' fill='%232a1838'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1838'/%3E%3Crect x='12' y='18' width='40' height='32' rx='3' fill='%23ffb320'/%3E%3Cpath d='M12 28h40M28 18v10h8V18' stroke='%232a1838' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
 </head>
 <body><canvas id="c"></canvas><canvas id="fx"></canvas>
 
-<div class="hud" id="tl" hidden><div class="phase" id="phase">Fase 1 · Rabecão</div><div class="obj" id="obj"></div></div>
+<div class="hud" id="tl" hidden><div class="phase" id="phase">Fase 1 · Van</div><div class="obj" id="obj"></div></div>
 <div class="hud" id="tr" hidden><div class="big" id="timer">0:00</div><div id="sub"></div></div>
 <div class="hud" id="bl" hidden>
-  <div class="lbl"><span id="b1l">Integridade do defunto</span><span id="intv">100%</span></div><div class="bar"><i id="intb"></i></div>
+  <div class="lbl"><span id="b1l">Integridade da carga</span><span id="intv">100%</span></div><div class="bar"><i id="intb"></i></div>
   <div class="lbl"><span id="b2l">Nitro</span><span id="b2v"></span></div><div class="bar"><i id="b2b"></i></div>
   <div class="big" id="spd">0</div>
 </div>
@@ -30,8 +30,8 @@
 
 <div class="screen" id="menu">
   <div class="card">
-    <h1>Último Destino<small>Capítulo 1 · Descanse em Paz (mais ou menos)</small></h1>
-    <p>Várias funerárias, um único enterro. Cada dupla sai com seu rabecão, segue o GPS por avenidas e becos até o cemitério e depois <b>carrega o caixão</b> até a mesma cova. Ganha quem enterrar primeiro, de preferência sem derrubar o defunto.</p>
+    <h1>Último Destino<small>Capítulo 1 · Entrega Expressa</small></h1>
+    <p>Várias transportadoras, um único endereço. Cada dupla sai do depósito com sua van, segue o GPS por avenidas e becos até a casa da Dona Cida e depois <b>descarrega as encomendas</b> até a varanda. Caixa pequena vai na mão de um, caixa grande só com os dois. Ganha quem entregar tudo primeiro, de preferência inteiro.</p>
     <div class="modes">
       <div class="mode"><b>Local</b><p>Uma dupla no mesmo teclado.</p><button id="go">Jogar local</button></div>
       <div class="mode"><b>Corrida online</b><p>Até 4 duplas, cada uma no seu computador, entrando pelo link da sala.</p>
@@ -40,9 +40,9 @@
         <p id="netmsg" class="note">Conectando…</p></div>
     </div>
     <div class="ctrl">
-      <div><b>Rabecão</b><kbd>W A S D</kbd> dirige · <kbd>Shift</kbd> nitro · <kbd>Espaço</kbd> drift · <kbd>G</kbd> grafo do GPS. Online: o copiloto controla o nitro.</div>
-      <div><b>Caixão</b>Local: <kbd>W A S D</kbd> + <kbd>← ↑ → ↓</kbd>. Online: cada um anda com <kbd>W A S D</kbd> ou setas.</div>
-      <div><b>Regras</b>Não estiquem nem apertem o caixão. Balançou perto da família? Suspeita. <kbd>R</kbd> reinicia.</div>
+      <div><b>Van</b><kbd>W A S D</kbd> dirige · <kbd>Shift</kbd> nitro · <kbd>Espaço</kbd> drift · <kbd>G</kbd> grafo do GPS. Online: o copiloto controla o nitro.</div>
+      <div><b>Caixas</b>Local: <kbd>W A S D</kbd> + <kbd>E</kbd> e <kbd>← ↑ → ↓</kbd> + <kbd>Enter</kbd> pegam e soltam. Online: cada um anda com <kbd>W A S D</kbd> ou setas e pega com <kbd>E</kbd>.</div>
+      <div><b>Regras</b>Caixa grande: não estiquem nem apertem. A frágil quebra se cair. <kbd>R</kbd> volta pra van.</div>
     </div>
   </div>
 </div>
@@ -53,7 +53,7 @@
     <div class="row"><code id="llink"></code><button id="copy" class="ghost sm">Copiar link</button></div>
     <div class="teams" id="teams"></div>
     <div class="row"><button id="start">Começar corrida</button><button id="leave" class="ghost sm">Sair da sala</button></div>
-    <p class="note">Cada dupla tem um motorista (dirige e segura a frente do caixão) e um copiloto (nitro e a parte de trás). Uma pessoa sozinha numa equipe controla as duas funções. Clique numa vaga pra trocar de equipe.</p>
+    <p class="note">Cada dupla tem um motorista (dirige a van) e um copiloto (cuida do nitro). Na entrega, os dois carregam caixas. Uma pessoa sozinha numa equipe controla os dois. Clique numa vaga pra trocar de equipe.</p>
   </div>
 </div>
 <div class="screen" id="result" hidden><div class="card" id="rcard"></div></div>
