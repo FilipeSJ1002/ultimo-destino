@@ -9,7 +9,7 @@ Party game cooperativo de entregas, jogado no navegador. Cada dupla dirige a pr�
 
 ## Bots rivais
 
-No jogo local dá para correr contra até 3 bots, em três dificuldades (Fácil, Normal, Brabo). Eles seguem o grafo da cidade, pulam a ponte quebrada, fazem os loopings, esperam a ponte levadiça baixar e atropelam o trânsito. No Manual, descarregam no destino com um tempo que depende da dificuldade; na Expressa, arremessam nos alvos e às vezes erram. O placar aparece ao vivo no canto da tela e no comprovante, com bônus de pódio.
+No jogo local dá para correr contra até 3 bots, em três níveis (Estagiário, Motoboy e Lenda do Asfalto). Eles seguem o grafo da cidade, pulam a ponte quebrada, fazem os loopings, esperam a ponte levadiça baixar e atropelam o trânsito. No Manual, descarregam no destino com um tempo que depende da dificuldade; na Expressa, arremessam nos alvos e às vezes erram. O placar aparece ao vivo no canto da tela e no comprovante, com bônus de pódio.
 
 ## Garagem
 
