@@ -45,7 +45,7 @@ Os dois modos são corridas: contra até 3 bots no local, ou contra até 4 dupla
 
 ### Bots
 - Seguem as rotas do grafo com deslocamento para a mão certa, cada um numa faixa. Freiam antes das curvas, aceleram para pular a ponte quebrada, fazem os loopings, esperam a ponte levadiça e arremessam o trânsito longe.
-- Dificuldade: velocidade de cruzeiro 29/36/45 m/s, tempo de descarga no Manual 100/80/60 s, chance de errar o arremesso 40/24/10%.
+- Dificuldade: velocidade de cruzeiro 25/30/45 m/s, tempo de descarga no Manual 120/100/60 s, chance de errar o arremesso 45/35/10%.
 - Na Expressa, cada bot tem um viés aleatório por cliente, então eles não fazem todos o mesmo trajeto.
 - Placar ao vivo e pódio no comprovante (+400 / +200 / +100).
 

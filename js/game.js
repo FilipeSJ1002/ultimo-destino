@@ -989,7 +989,7 @@ function makeBots(){for(const b of bots){city.remove(b.m);}bots.length=0;if(NET.
   for(let i=0;i<SET.bots;i++){const t=i+1,m=vanModel({body:BODY[Math.floor(Math.random()*BODY.length)],acc:TEAMC[t],rim:pick([0xc9c9d4,0x23202b,0xffb320]),roof:Math.floor(Math.random()*5),spoiler:Math.random()<0.5?1:0,decal:Math.floor(Math.random()*4)});
     const s=tagSprite(t,names[i].toUpperCase());s.position.y=10;m.add(s);city.add(m);
     const b={bot:true,i,t,name:names[i],m,x:(DEP.i+1)*P-6-(t%2)*5,z:DEP.j*P+P/2-10+t*9,y:0,vy:0,a:0,v:0,pitch:0,pts:[],pi:0,rt:0,st:'go',timer:0,timer0:1,T:null,got:XT.map(()=>0),inF:new Set(),ammo:XS.full,cd:0,fin:null,sink:0,lp:null,
-      cruise:[29,36,45][SET.diff]*(0.94+Math.random()*0.12),miss:[0.4,0.24,0.1][SET.diff],stuck:0,off:[7,4.6,9.4][i%3],bias:XT.map(()=>Math.random()*160)};b.m.position.set(b.x,0,b.z);bots.push(b);}}
+      cruise:[25,30,45][SET.diff]*(0.94+Math.random()*0.12),miss:[0.45,0.35,0.1][SET.diff],stuck:0,off:[7,4.6,9.4][i%3],bias:XT.map(()=>Math.random()*160)};b.m.position.set(b.x,0,b.z);bots.push(b);}}
 function offPath(pts,o=7){const out=[],al=(a,b)=>a&&b&&a.id!==undefined&&b.id!==undefined&&edgeKind.get(a.id+'-'+b.id)==='alley';
   for(let q=0;q<pts.length;q++){const p=pts[q],a=pts[q-1],c=pts[q+1];if(q===pts.length-1||al(a,p)||al(p,c)){out.push({x:p.x,z:p.z});continue;}
     const A=a||p,C=c;let d1x=p.x-A.x,d1z=p.z-A.z,l1=Math.hypot(d1x,d1z),d2x=C.x-p.x,d2z=C.z-p.z,l2=Math.hypot(d2x,d2z);if(l1<0.5){d1x=d2x;d1z=d2z;l1=l2;}if(l2<0.5){d2x=d1x;d2z=d1z;l2=l1;}if(l1<0.5){out.push({x:p.x,z:p.z});continue;}
@@ -1008,7 +1008,7 @@ function updBots(dt,live=true){if(cdT>0)return;
         const miss=Math.random()<b.miss,ea=Math.random()*6.283,er=miss?4+Math.random()*5:Math.random()*1.6,T=clamp(d/30,0.45,1.2);launch(b.x,b.y+5,b.z,t.x+Math.cos(ea)*er,t.z+Math.sin(ea)*er,T,b,t);
         b.inF.add(t);b.ammo--;b.cd=0.7+Math.random()*0.4;b.rt=Math.min(b.rt,T+0.15);if(live&&Math.hypot(b.x-car.x,b.z-car.z)<120)sfx('throw');});
       if(XT.every((t,i)=>b.got[i]>=t.need)){botFinish(b);continue;}}
-    else if(Math.hypot(b.x-GOAL.x,b.z-GOAL.z)<14){b.st='unload';b.timer=b.timer0=[100,80,60][SET.diff]*(0.9+Math.random()*0.2);b.v=0;continue;}
+    else if(Math.hypot(b.x-GOAL.x,b.z-GOAL.z)<14){b.st='unload';b.timer=b.timer0=[120,100,60][SET.diff]*(0.9+Math.random()*0.2);b.v=0;continue;}
     if(b.lp){const L=b.lp,lp=L.lp;L.th+=L.sp*dt/(LOOPR*1.15);const th=Math.min(L.th,Math.PI*2),al=lp.s0+lp.dir*(loopAl(th)-0.3*Math.sin(th));if(lp.ax==='z'){b.z=al;b.x=lp.c;}else{b.x=al;b.z=lp.c;}b.y=loopY(th)+0.3*Math.cos(th);b.pitch=th;
       if(L.th>=Math.PI*2){b.lp=null;b.pitch=0;b.y=0;b.v=L.sp;b.rt=0;}}
     else if(b.sink>0){b.sink+=dt;b.y=-b.sink*3;if(b.sink>1.2){b.sink=0;b.y=0;b.vy=0;let q=b.pi;while(q<b.pts.length-1&&inWater(b.pts[q].x,b.pts[q].z))q++;const p=b.pts[Math.min(q+1,b.pts.length-1)]||b;
