@@ -1,6 +1,6 @@
 # ÚLTIMO DESTINO
 ### Capítulo 1: Entrega Expressa
-**Game Design Document · v0.2**
+**Game Design Document · v0.3**
 
 > A transportadora mais rápida e menos cuidadosa da cidade. Atravesse a cidade de van a 200 km/h e depois descarregue as encomendas em dupla até a porta do cliente, sem quebrar o que é frágil.
 
@@ -35,6 +35,8 @@ DEPÓSITO → pegar a rota → FASE 1: DIREÇÃO → FASE 2: DESCARREGAR → COM
 - Física arcade: aceleração forte, velocidade máxima altíssima, drift no freio de mão, **nitro**, rampas e saltos.
 - As caixas vão amarradas no teto e no baú. Batidas, saltos e capotadas reduzem a **Integridade da Carga**.
 - Trânsito com semáforos, carros, ônibus.
+- Cidade sorteada a cada partida (10×10 quarteirões): rio com pontes e uma **ponte quebrada** que só se atravessa pulando, **morro com túnel**, **loopings** que dão nitro, rampas, parques e becos. Cair na água chama o guincho e custa integridade.
+- Depósito e cliente também são sorteados e ficam longe um do outro. A meta de tempo vem do tamanho da rota.
 - GPS em grafo: cruzamentos e becos são vértices, os trechos de rua são arestas, e a rota sai de um Dijkstra feito a partir do destino.
 - Online: o motorista dirige e o copiloto controla o nitro.
 
@@ -43,13 +45,14 @@ DEPÓSITO → pegar a rota → FASE 1: DIREÇÃO → FASE 2: DESCARREGAR → COM
 - **Caixa pequena:** um jogador pega com `E` (ou `Enter`) e leva sozinho.
 - **Caixa grande:** precisa dos dois, um em cada ponta, presos por uma ligação física. Esticar ou espremer demais por muito tempo derruba a caixa. Sozinho, dá pra arrastar devagar.
 - **Caixa frágil:** se cair, quebra e conta como perdida.
-- Obstáculos do primeiro endereço: ponte estreita sobre um riacho (quem pisa fora cai e perde a caixa), irrigador giratório que derruba quem passa, portão estreito (caixa grande passa de comprido) e o Totó, um cachorro que corre atrás de quem estiver no jardim.
+- O quintal é sorteado: sempre há água no caminho (riacho com ponte estreita ou piscina com borda estreita; quem cai perde a caixa) e mais 3 ou 4 obstáculos em ordem aleatória: irrigador giratório, portão estreito (caixa grande passa de comprido), cachorro brincalhão, cortadores de grama robô, lama que atola e labirinto de cerca viva.
+- Também mudam o número de caixas grandes (1 a 3), pequenas (3 a 5) e frágeis (1 ou 2), o cliente e a casa.
 - Entrega concluída quando todas as caixas chegam na varanda (ou se perdem pelo caminho).
 
 ### Comprovante
-- Frete base menos descontos: atraso na estrada, carga sacudida, demora pra descarregar, caixas derrubadas e perdidas. Mais a gorjeta, que depende da paciência da cliente.
+- Frete base menos descontos: atraso na estrada, carga sacudida, demora pra descarregar, caixas derrubadas e perdidas. Mais a gorjeta, que depende da paciência do cliente.
 - **Prêmios de vexame:** "Mãos de Manteiga", "Correio Fluvial", "O vaso era da avó dela", "Piloto de Fuga".
-- Avaliação da cliente de 0 a 5 estrelas.
+- Avaliação do cliente de 0 a 5 estrelas.
 
 ---
 
@@ -59,7 +62,7 @@ Cada mapa tem uma rota de direção diferente e um quintal de entrega com mecân
 
 | Mapa | Direção | Entrega | Mecânica única |
 |---|---|---|---|
-| **Cidade** (feito) | Avenidas com trânsito, becos, rampas | Casa da Dona Cida | Ponte, irrigador, portão estreito, cachorro |
+| **Cidade** (feito) | Gerada a cada partida: trânsito, becos, rio, ponte quebrada, túnel, loopings | Casa de um cliente sorteado | Quintal sorteado: água, irrigador, portão, cachorro, cortadores, lama, cerca viva |
 | **Geleiras** | Gelo com pouca aderência, avalanches | Cabana no lago congelado | Escorregamento; gelo que racha se os dois ficarem juntos |
 | **Havaí (vulcão)** | Estrada de lava, saltos sobre o fluxo | Observatório na borda | Chão quente: caixa de sorvete derrete se demorar |
 | **Submerso** | Van anfíbia no fundo do mar | Base submarina | Caixas boiam; correntezas; polvo curioso |
@@ -107,7 +110,7 @@ Cada mapa tem uma rota de direção diferente e um quintal de entrega com mecân
 ## 7. Arte e áudio
 - Low-poly, paleta própria por mapa, cor por vértice.
 - Entregadores com uniforme e boné da cor da equipe.
-- Áudio (a fazer): trilha animada de rádio de van, buzinas, latido do Totó, barulho de papelão batendo no chão.
+- Áudio (a fazer): trilha animada de rádio de van, buzinas, latido do cachorro, barulho de papelão batendo no chão.
 
 ---
 
@@ -115,8 +118,8 @@ Cada mapa tem uma rota de direção diferente e um quintal de entrega com mecân
 
 | Etapa | Entrega |
 |---|---|
-| **0. Protótipo web (feito)** | Cidade com GPS em grafo, corrida online de até 4 duplas, entrega com caixas pequenas, grandes e frágeis, comprovante |
-| 1. Vertical slice | Áudio, mais um endereço na cidade, encomendas especiais |
+| **0. Protótipo web (feito)** | Cidade e quintal gerados a cada partida, GPS em grafo, corrida online de até 4 duplas, entrega com caixas pequenas, grandes e frágeis, comprovante |
+| 1. Vertical slice | Áudio, encomendas especiais, entrega dupla |
 | 2. Alpha | Geleiras e Havaí, upgrades, cosméticos |
 | 3. Beta | 6 mapas, ranking, modo mudança (4 jogadores) |
 

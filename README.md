@@ -1,8 +1,16 @@
 # Último Destino
 
-Party game cooperativo de entregas, jogado no navegador. Cada dupla dirige a própria van a toda velocidade pela cidade, seguindo o GPS, e depois descarrega as encomendas até a varanda da cliente antes das outras equipes. Caixa pequena vai na mão de um; caixa grande só com os dois; a frágil quebra se cair.
+Party game cooperativo de entregas, jogado no navegador. Cada dupla dirige a própria van a toda velocidade pela cidade, seguindo o GPS, e depois descarrega as encomendas até a varanda do cliente antes das outras equipes. Caixa pequena vai na mão de um; caixa grande só com os dois; a frágil quebra se cair.
 
 **Capítulo 1: Entrega Expressa**
+
+## Cada partida é diferente
+
+A cidade (10×10 quarteirões) é gerada a partir de uma semente sorteada no início de cada partida. Mudam o depósito, o cliente e o endereço, o rio que corta a cidade (com pontes e uma ponte quebrada para pular), o morro com túnel, os loopings, as rampas, os parques e os becos. O depósito e o destino ficam longe um do outro, de preferência em lados opostos do rio.
+
+O quintal da entrega também é sorteado: sempre há água no caminho (riacho com ponte ou piscina) e mais 3 ou 4 obstáculos em ordem aleatória (irrigador giratório, portão estreito, cachorro, cortadores de grama robô, lama, labirinto de cerca viva). A quantidade de caixas grandes, pequenas e frágeis muda a cada entrega.
+
+No online, a semente é o horário em que alguém clicou em **Começar corrida**, então todos na sala recebem a mesma cidade e o mesmo quintal.
 
 ## Como jogar
 
@@ -39,8 +47,8 @@ Depois é só abrir `http://localhost:8080`.
 
 ## GPS
 
-A cidade vira um grafo: os vértices são os cruzamentos e as entradas dos becos, e as arestas são os trechos de rua. Ao carregar, o jogo roda Dijkstra a partir da casa da cliente uma única vez. A rota de qualquer ponto sai projetando o carro na aresta mais próxima e seguindo o "próximo vértice" até o destino.
+A cidade vira um grafo: os vértices são os cruzamentos e as entradas dos becos, e as arestas são os trechos de rua. A cada cidade gerada, o jogo roda Dijkstra a partir da casa do cliente uma única vez. A rota de qualquer ponto sai projetando o carro na aresta mais próxima e seguindo o "próximo vértice" até o destino.
 
 ## Online
 
-Não há servidor de jogo. Cada jogador simula a própria parte (o motorista simula a van, cada entregador simula o próprio boneco) e envia o estado cerca de 10 vezes por segundo pelo Supabase Realtime. Não há banco de dados: o projeto Supabase (compartilhado com outros sistemas) só repassa as mensagens, e cada jogo usa um prefixo próprio nos canais (`jogos:ultimo-destino:`). As caixas da dupla têm um número de versão: a versão maior vence, e no empate vale o jogador da vaga menor. O trânsito e o cachorro são simulados localmente em cada máquina.
+Não há servidor de jogo. Cada jogador simula a própria parte (o motorista simula a van, cada entregador simula o próprio boneco) e envia o estado cerca de 10 vezes por segundo pelo Supabase Realtime. Não há banco de dados: o projeto Supabase (compartilhado com outros sistemas) só repassa as mensagens, e cada jogo usa um prefixo próprio nos canais (`jogos:ultimo-destino:`). As caixas da dupla têm um número de versão: a versão maior vence, e no empate vale o jogador da vaga menor. O trânsito, o cachorro e os outros obstáculos do quintal são simulados localmente em cada máquina.
