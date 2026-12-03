@@ -75,3 +75,22 @@ code{font:600 14px Rubik,sans-serif;background:#1d1228;border-radius:8px;padding
 .board .pos{font:20px Bungee,sans-serif;color:var(--gold)}
 .board .t{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800}
 @media(max-width:600px){#bl{width:46vw}.obj{max-width:60vw;font-size:14px}}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:16px 0}
+.setup>div{background:rgba(255,247,234,.07);border-radius:14px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.setup b,.gopt b{color:var(--gold);font:15px Bungee,sans-serif;font-weight:400}
+.setup .note{margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 14px Rubik,sans-serif;background:#1d1228;color:var(--ink);box-shadow:none;border:2px solid rgba(255,247,234,.25);padding:7px 12px;border-radius:9px}
+.seg button.on{background:var(--gold);color:var(--plum);border-color:var(--gold)}
+.seg button.sw{width:34px;height:34px;padding:0;border-radius:50%;border:3px solid rgba(255,247,234,.25)}
+.seg button.sw.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
+.gopt{display:grid;gap:6px;margin:10px 0}
+.screen.side{place-items:center start;background:linear-gradient(90deg,rgba(28,14,38,.7),rgba(28,14,38,0) 60%)}
+.screen.side .card{max-width:430px;max-height:calc(100vh - 48px);overflow:auto}
+#rank{top:calc(92px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:4px;min-width:200px}
+#rank div{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;background:rgba(42,24,56,.88);border-left:5px solid var(--tc);border-radius:8px;padding:3px 10px;font-weight:800;font-size:14px}
+#rank div.me{background:rgba(255,179,32,.3)}
+#rank b{font:15px Bungee,sans-serif;color:var(--gold);font-weight:400}
+#rank i{font-style:normal;font-size:12px;opacity:.85}
+@media(max-width:700px){.screen.side{place-items:start center;padding-top:46vh;background:linear-gradient(0deg,rgba(28,14,38,.75),rgba(28,14,38,0) 70%)}.screen.side .card{max-height:none;overflow:visible}#rank{display:none}}
+#garage .seg button.sw{width:30px;height:30px}#garage .gopt{margin:6px 0;gap:4px}#garage h1{font-size:clamp(30px,4vw,40px)}

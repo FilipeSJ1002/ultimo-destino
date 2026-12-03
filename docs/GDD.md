@@ -1,6 +1,6 @@
 # ÚLTIMO DESTINO
 ### Capítulo 1: Entrega Expressa
-**Game Design Document · v0.3**
+**Game Design Document · v0.4**
 
 > A transportadora mais rápida e menos cuidadosa da cidade. Atravesse a cidade de van a 200 km/h e depois descarregue as encomendas em dupla até a porta do cliente, sem quebrar o que é frágil.
 
@@ -28,8 +28,26 @@
 ## 2. Loop principal
 
 ```
-DEPÓSITO → pegar a rota → FASE 1: DIREÇÃO → FASE 2: DESCARREGAR → COMPROVANTE → R$ → upgrades → próxima entrega
+MANUAL:    DEPÓSITO → FASE 1: DIREÇÃO → FASE 2: DESCARREGAR → COMPROVANTE
+EXPRESSA:  DEPÓSITO → circuito pelos 7 clientes arremessando caixas (recarga no depósito) → COMPROVANTE
 ```
+
+Os dois modos são corridas: contra até 3 bots no local, ou contra até 4 duplas no online.
+
+### Modo Expressa
+- 7 clientes por cidade, sorteados com a mesma semente da partida, em calçadas longe uns dos outros e do depósito. Cada um quer 1 ou 2 caixas.
+- Alvo na calçada (anel colorido + centro branco + feixe de luz + placa com o nome). Acertar o anel entrega; acertar o centro vale "na mosca".
+- Mira com o mouse (retícula no chão e arco tracejado da trajetória), alcance de 50 m, recarga de 0,4 s entre arremessos. A dispersão cresce com a velocidade. `F` arremessa sozinho no alvo mais próximo com mais dispersão.
+- A van sai com as caixas pedidas + 5 de sobra. Sem caixas, o GPS leva ao depósito (anel verde) para recarregar.
+- GPS: sempre o cliente que falta com menor distância pelo grafo.
+- Comprovante: R$ 220 por cliente, +60 por "na mosca", −25 por arremesso perdido, desconto por passar da meta de tempo (calculada pelo circuito guloso a partir do depósito), −60 por viagem extra ao depósito, bônus de pódio.
+- Online: o motorista só dirige; o copiloto mira e arremessa. Sozinho, o mesmo jogador faz os dois.
+
+### Bots
+- Seguem as rotas do grafo com deslocamento para a mão certa, cada um numa faixa. Freiam antes das curvas, aceleram para pular a ponte quebrada, fazem os loopings, esperam a ponte levadiça e arremessam o trânsito longe.
+- Dificuldade: velocidade de cruzeiro 29/36/45 m/s, tempo de descarga no Manual 100/80/60 s, chance de errar o arremesso 40/24/10%.
+- Na Expressa, cada bot tem um viés aleatório por cliente, então eles não fazem todos o mesmo trajeto.
+- Placar ao vivo e pódio no comprovante (+400 / +200 / +100).
 
 ### Fase 1: Direção (a van)
 - Física arcade: aceleração forte, velocidade máxima altíssima, drift no freio de mão, **nitro**, rampas e saltos.
@@ -81,7 +99,8 @@ Cada mapa tem uma rota de direção diferente e um quintal de entrega com mecân
 
 ## 4. Progressão
 - **Dinheiro:** upgrades na van (nitro, pneus de gelo, flutuador, para-choque reforçado) e na equipe (luvas aderentes, carrinho de mão).
-- **Cosméticos:** uniformes, bonés, pinturas da van, buzinas.
+- **Garagem (feito):** cor da lataria, faixas e rodas, item no teto, aerofólio, adesivo e buzina, salvos no navegador e vistos pelos outros no online.
+- **Cosméticos futuros:** uniformes, bonés.
 - **Reputação da transportadora:** desbloqueia novos mapas e encomendas.
 - **Ranking por mapa:** tempo + pagamento.
 
@@ -97,6 +116,8 @@ Cada mapa tem uma rota de direção diferente e um quintal de entrega com mecân
 | Andar na entrega | WASD | Setas |
 | Pegar / soltar caixa | E | Enter |
 | Reiniciar / voltar pra van | R | R |
+| Mirar / arremessar (Expressa) | Mouse + clique, F automático | (copiloto online) |
+| Buzina / som | H / M | |
 
 ---
 
@@ -110,7 +131,7 @@ Cada mapa tem uma rota de direção diferente e um quintal de entrega com mecân
 ## 7. Arte e áudio
 - Low-poly, paleta própria por mapa, cor por vértice.
 - Personagens arredondados, estilo boneco: cabeça grande, olhos com brilho, bochechas e sorriso. Entregadores com uniforme e boné da cor da equipe; pedestres com cores, cabelo e acessórios sorteados.
-- Áudio (a fazer): trilha animada de rádio de van, buzinas, latido do cachorro, barulho de papelão batendo no chão.
+- Áudio procedural com Web Audio: motor que acompanha a velocidade, 4 buzinas, arremesso, acerto, na mosca, erro, batida, nitro, água e contagem regressiva. A fazer: trilha de rádio e latido do cachorro.
 
 ---
 
@@ -119,7 +140,8 @@ Cada mapa tem uma rota de direção diferente e um quintal de entrega com mecân
 | Etapa | Entrega |
 |---|---|
 | **0. Protótipo web (feito)** | Cidade e quintal gerados a cada partida, GPS em grafo, corrida online de até 4 duplas, entrega com caixas pequenas, grandes e frágeis, comprovante |
-| 1. Vertical slice | Áudio, encomendas especiais, entrega dupla |
+| **0.5 (feito)** | Modo Expressa com arremesso, bots rivais com dificuldade, garagem, áudio |
+| 1. Vertical slice | Trilha, encomendas especiais, entrega dupla |
 | 2. Alpha | Geleiras e Havaí, upgrades, cosméticos |
 | 3. Beta | 6 mapas, ranking, modo mudança (4 jogadores) |
 

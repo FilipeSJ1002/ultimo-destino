@@ -26,21 +26,28 @@
   <canvas id="mm" width="380" height="380"></canvas>
   <div id="gkey"><kbd>G</kbd> mostra o grafo</div>
 </div>
+<div class="hud" id="rank" hidden></div>
 <div id="banner"></div><div id="pops"></div>
 
 <div class="screen" id="menu">
   <div class="card">
-    <h1>Último Destino<small>Capítulo 1 · Entrega Expressa</small></h1>
-    <p>Cada partida sorteia uma cidade nova: depósito, cliente e caminho mudam sempre. Cada dupla sai com sua van, segue o GPS por avenidas, becos, pontes, túnel e loopings até a casa do cliente e depois <b>descarrega as encomendas</b> até a varanda. Caixa pequena vai na mão de um, caixa grande só com os dois. Ganha quem entregar tudo primeiro, de preferência inteiro.</p>
+    <h1>Último Destino<small>Corrida de entregas</small></h1>
+    <p>Cada partida sorteia uma cidade nova, com avenidas, becos, pontes levadiças, túnel e loopings. Escolha como entregar e dispute contra bots ou contra os amigos.</p>
+    <div class="setup">
+      <div><b>Modo de entrega</b><div class="seg"><button data-mode="manual">Manual</button><button data-mode="expressa">Expressa</button></div><p class="mdesc note"></p></div>
+      <div><b>Bots rivais</b><div class="seg"><button data-bots="0">0</button><button data-bots="1">1</button><button data-bots="2">2</button><button data-bots="3">3</button></div>
+        <b>Dificuldade</b><div class="seg"><button data-diff="0">Fácil</button><button data-diff="1">Normal</button><button data-diff="2">Brabo</button></div></div>
+    </div>
     <div class="modes">
-      <div class="mode"><b>Local</b><p>Uma dupla no mesmo teclado.</p><button id="go">Jogar local</button></div>
+      <div class="mode"><b>Local</b><p>Sozinho ou em dupla no mesmo teclado, contra os bots.</p><div class="row"><button id="go">Jogar</button><button id="gar" class="ghost sm">Garagem</button></div></div>
       <div class="mode"><b>Corrida online</b><p>Até 4 duplas, cada uma no seu computador, entrando pelo link da sala.</p>
         <label for="nick">Seu apelido<input id="nick" maxlength="14" autocomplete="off"></label>
         <div class="row"><button id="mk" class="sm">Criar sala</button><input id="code" placeholder="sala-xxxxx" autocomplete="off" aria-label="Código da sala"><button id="join" class="ghost sm">Entrar</button></div>
         <p id="netmsg" class="note">Conectando…</p></div>
     </div>
     <div class="ctrl">
-      <div><b>Van</b><kbd>W A S D</kbd> dirige · <kbd>Shift</kbd> nitro · <kbd>Espaço</kbd> drift · <kbd>G</kbd> grafo do GPS. Online: o copiloto controla o nitro.</div>
+      <div><b>Van</b><kbd>W A S D</kbd> dirige · <kbd>Shift</kbd> nitro · <kbd>Espaço</kbd> drift · <kbd>H</kbd> buzina · <kbd>M</kbd> som · <kbd>G</kbd> grafo do GPS.</div>
+      <div><b>Expressa</b>Mire com o <kbd>mouse</kbd> e <kbd>clique</kbd> pra arremessar a caixa no alvo do cliente, com a van andando. <kbd>F</kbd> arremessa sozinho no alvo mais perto, com menos precisão. Caixas acabaram? Volte ao depósito. Online: o motorista dirige e o copiloto arremessa.</div>
       <div><b>Caixas</b>Local: <kbd>W A S D</kbd> + <kbd>E</kbd> e <kbd>← ↑ → ↓</kbd> + <kbd>Enter</kbd> pegam e soltam. Online: cada um anda com <kbd>W A S D</kbd> ou setas e pega com <kbd>E</kbd>.</div>
       <div><b>Regras</b>Caixa grande: não estiquem nem apertem. A frágil quebra se cair. <kbd>R</kbd> volta pra van.</div>
     </div>
@@ -51,9 +58,17 @@
     <h1 id="lcode">Sala</h1>
     <p>Mande o link pros amigos. É só abrir no navegador do computador, sem conta nem instalação.</p>
     <div class="row"><code id="llink"></code><button id="copy" class="ghost sm">Copiar link</button></div>
+    <div class="setup"><div><b>Modo de entrega</b><div class="seg"><button data-mode="manual">Manual</button><button data-mode="expressa">Expressa</button></div><p class="mdesc note"></p></div></div>
     <div class="teams" id="teams"></div>
     <div class="row"><button id="start">Começar corrida</button><button id="leave" class="ghost sm">Sair da sala</button></div>
-    <p class="note">Cada dupla tem um motorista (dirige a van) e um copiloto (cuida do nitro). Na entrega, os dois carregam caixas. Uma pessoa sozinha numa equipe controla os dois. Clique numa vaga pra trocar de equipe.</p>
+    <p class="note">O modo escolhido por quem clicar em Começar vale pra sala toda. Cada dupla tem um motorista (dirige a van) e um copiloto (nitro no Manual, arremesso na Expressa). Na entrega, os dois carregam caixas. Uma pessoa sozinha numa equipe controla os dois. Clique numa vaga pra trocar de equipe.</p>
+  </div>
+</div>
+<div class="screen side" id="garage" hidden>
+  <div class="card">
+    <h1>Garagem<small>Deixe a van com a sua cara</small></h1>
+    <div id="gopts"></div>
+    <div class="row"><button id="gdone">Pronto</button><button id="grand" class="ghost sm">Aleatório</button></div>
   </div>
 </div>
 <div class="screen" id="result" hidden><div class="card" id="rcard"></div></div>
