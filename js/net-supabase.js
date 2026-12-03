@@ -21,6 +21,7 @@
     realtime: { params: { eventsPerSecond: 20 } },
   });
   const SEND_MS = cfg.sendIntervalMs || 100;
+  const PREFIX = cfg.channelPrefix || 'jogos:ultimo-destino:';
   const STALE_MS = 8000;
   const HEARTBEAT_MS = 1500;
 
@@ -33,7 +34,7 @@
   function join(name) {
     return new Promise((resolve, reject) => {
       const id = randomId();
-      const channel = client.channel('ud-' + name, {
+      const channel = client.channel(PREFIX + name, {
         config: { broadcast: { self: false }, presence: { key: id } },
       });
       const peers = new Map(); // id -> { id, st, seen }

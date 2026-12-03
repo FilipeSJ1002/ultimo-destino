@@ -24,7 +24,7 @@ index.html            página e telas (menu, lobby, HUD, relatório)
 css/style.css         visual
 js/game.js            jogo: cidade, física do rabecão, GPS em grafo, cortejo, corrida
 js/net-supabase.js    salas online (Supabase Realtime: broadcast + presence)
-js/config.js          URL e chave pública do Supabase
+js/config.js          URL e chave pública do Supabase, prefixo dos canais
 js/vendor/            Three.js r128 e supabase-js 2.45.4 (sem CDN)
 docs/GDD.md           documento de design
 ```
@@ -43,4 +43,4 @@ A cidade vira um grafo: os vértices são os cruzamentos e as entradas dos becos
 
 ## Online
 
-Não há servidor de jogo. Cada jogador simula a própria parte (o motorista simula o rabecão, cada carregador simula o próprio boneco) e envia o estado cerca de 10 vezes por segundo pelo Supabase Realtime. O trânsito é simulado localmente em cada máquina.
+Não há servidor de jogo. Cada jogador simula a própria parte (o motorista simula o rabecão, cada carregador simula o próprio boneco) e envia o estado cerca de 10 vezes por segundo pelo Supabase Realtime. Não há banco de dados: o projeto Supabase (compartilhado com outros sistemas) só repassa as mensagens, e cada jogo usa um prefixo próprio nos canais (`jogos:ultimo-destino:`). O trânsito é simulado localmente em cada máquina.
