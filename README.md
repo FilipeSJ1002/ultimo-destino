@@ -6,7 +6,7 @@ Party game cooperativo de entregas, jogado no navegador. Cada dupla dirige a pr�
 
 ## Cada partida é diferente
 
-A cidade (10×10 quarteirões) é gerada a partir de uma semente sorteada no início de cada partida. Mudam o depósito, o cliente e o endereço, o rio que corta a cidade (com pontes e uma ponte quebrada para pular), o morro com túnel, os loopings, as rampas, os parques e os becos. O depósito e o destino ficam longe um do outro, de preferência em lados opostos do rio.
+A cidade (10×10 quarteirões) é gerada a partir de uma semente sorteada no início de cada partida. Mudam o depósito, o cliente e o endereço, o rio que corta a cidade (com pontes e uma ponte quebrada para pular), o morro com túnel, os loopings, as rampas, os parques e os becos. Também há duas pontes levadiças que abrem de tempos em tempos para os barcos passarem (dá para pular enquanto ela sobe), latas de nitro espalhadas pelas ruas, montanhas no horizonte e balões no céu. O trânsito não entra na faixa dos loopings. O depósito e o destino ficam longe um do outro, de preferência em lados opostos do rio.
 
 O quintal da entrega também é sorteado: sempre há água no caminho (riacho com ponte ou piscina) e mais 3 ou 4 obstáculos em ordem aleatória (irrigador giratório, portão estreito, cachorro, cortadores de grama robô, lama, labirinto de cerca viva). A quantidade de caixas grandes, pequenas e frágeis muda a cada entrega.
 
