@@ -7,7 +7,7 @@ const fxc=$('fx'),fxg=fxc.getContext('2d');
 function resize(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();fxc.width=innerWidth;fxc.height=innerHeight;}
 addEventListener('resize',resize);resize();
 const keys={};
-addEventListener('keydown',e=>{keys[e.code]=true;if(/Arrow|Space/.test(e.code)&&state!=='menu')e.preventDefault();if(e.code==='KeyR')restartPhase();if(e.code==='Escape'&&!NET.online&&/drive|carry|podium|polend/.test(state))toMenu();if(e.code==='KeyH'&&!e.repeat&&/drive|carry|garage/.test(state))horn();if(e.code==='KeyM'&&!e.repeat&&!/INPUT/.test((e.target&&e.target.tagName)||''))toggleMute();if(e.code==='KeyG'){graphViz.visible=!graphViz.visible;}});
+addEventListener('keydown',e=>{keys[e.code]=true;if(/Arrow|Space/.test(e.code)&&state!=='menu')e.preventDefault();if(e.code==='Escape'||(e.code==='KeyP'&&!e.repeat)){if(!e.repeat)pauseGame(!PAUSED);return;}if(PAUSED)return;if(e.code==='KeyR')restartPhase();if(e.code==='KeyH'&&!e.repeat&&/drive|carry|garage/.test(state))horn();if(e.code==='KeyM'&&!e.repeat&&!/INPUT/.test((e.target&&e.target.tagName)||''))toggleMute();if(e.code==='KeyG'){graphViz.visible=!graphViz.visible;}});
 addEventListener('keyup',e=>{keys[e.code]=false;});
 const k=c=>!!keys[c];
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];
@@ -793,7 +793,7 @@ function updDrive(dt){hurtCD-=dt;
   gpsHud();drawMap();speedLines(sp,boV);netDrive(RL);
   $('timer').textContent=fmt(dTime);$('sub').textContent=NET.online?'Equipe '+TEAMN[NET.team]:'meta '+fmt(ROUND.par);$('obj').textContent=!RL.driver?'Você é o copiloto: segure Shift pra dar nitro!':car.sink?'Água! Chamando o guincho…':inPond?'Isso é um lago. Papelão não boia.':inFord?'Atravessando o rio pelo vau, devagar!':'Leve as encomendas até a casa '+custDa();
   $('intv').textContent=Math.round(integ)+'%';$('intb').style.width=integ+'%';$('intb').style.background=integ<40?'#ff4d5e':'#3ee0c0';
-  $('b2v').textContent=Math.round(car.nitro*100)+'%';$('b2b').style.width=car.nitro*100+'%';$('b2b').style.background='#ffb320';$('spd').innerHTML=Math.round(sp*3.2)+'<small>km/h</small>';
+  $('b2v').textContent=Math.round(car.nitro*100)+'%';$('b2b').style.width=car.nitro*100+'%';$('b2b').style.background='#ffb320';$('spd').textContent=Math.round(sp*3.2);{const d=$('dial').style;d.setProperty('--s',Math.min(1,sp*3.2/(vp().bo*3.2)).toFixed(3));d.setProperty('--c',boV?'#ff6b9a':sp*3.2>vp().top*3.0?'#ff4d5e':'#ffb320');}
   engineSnd(true,sp,boV);
   if(XP()){$('obj').textContent=car.sink?'Água! Chamando o guincho…':XS.ammo<=0?'Acabaram as caixas! Volte pro depósito (anel verde) pra recarregar':(RL.solo||!RL.driver)?'Mire com o mouse e clique pra arremessar · F arremessa sozinho':'Passe perto dos alvos: seu copiloto arremessa as caixas';
     $('b1l').textContent='Caixas no '+(SET.van.kind===3?'baú':'veículo');$('intv').textContent=XS.ammo+'/'+XS.full;$('intb').style.width=(XS.ammo/Math.max(1,XS.full)*100)+'%';$('intb').style.background=XS.ammo<3?'#ff4d5e':'#3ee0c0';
@@ -1560,7 +1560,7 @@ function updPolice(dt){POL.hitT-=dt;const tt=performance.now()/1000,blink=Math.f
   const t=POL.tgt;if(t){ring.position.set(t.x,0.6,t.z);beacon.position.set(t.x,45,t.z);}
   const st='★'.repeat(POLST)+'☆'.repeat(5-POLST);
   $('obj').textContent=car.sink?'Água! Chamando o guincho…':POL.heat==='chase'?'PERSEGUIÇÃO! Suma do campo de visão da polícia':POL.heat==='search'?'Procurando você… fique escondido ('+Math.ceil(POL.srchT)+' s)':descMatch()?'Despistou! Troque a pintura numa oficina Pinte & Fuja (P no mapa)':'A descrição não bate! Fuja pela ponte do continente ou pelo porto';
-  $('sub').textContent='Procurado '+st+(descMatch()?' · descrição bate':' · disfarçado');
+  $('sub').textContent=POL.heat==='chase'?'Perseguição':POL.heat==='search'?'Polícia procurando':descMatch()?'Descrição bate':'Disfarçado';{const w=$('wanted');w.hidden=false;w.innerHTML='<b>'+'★'.repeat(POLST)+'</b>'+'★'.repeat(5-POLST);w.classList.toggle('hot',POL.heat==='chase');}
   if(POL.bust>0.05){$('b1l').textContent='Cerco policial';$('intv').textContent=Math.round(POL.bust/3*100)+'%';$('intb').style.width=(POL.bust/3*100)+'%';$('intb').style.background='#ff4d5e';}
   else{$('b1l').textContent='Lataria';$('intv').textContent=Math.round(integ)+'%';$('intb').style.width=integ+'%';$('intb').style.background=integ<40?'#ff4d5e':'#3ee0c0';}}
 function updCopPlayer(dt){const L=others().map(P_).filter(q=>!isCopT(q.t)&&typeof q.t==='number'&&q.t>=0&&(q.ph==='drive'||q.ph==='done'));
@@ -1605,8 +1605,8 @@ function renderGarage(){const box=$('gopts');box.textContent='';
       b.onclick=()=>{SET.van[key]=val;saveSet();if(key==='horn')horn(val);garVan();renderGarage();syncMenu();};w.appendChild(b);});r.appendChild(w);box.appendChild(r);}}
 function garVan(){city.remove(van);van=vanModel(SET.van);city.add(van);}
 function showGarage(){state='garage';cur=city;garA=0;$('menu').hidden=true;$('garage').hidden=false;garVan();renderGarage();}
-function toMenu(){state='menu';for(const c of POL.cops)c.m.visible=false;if(POL.G)POL.G.visible=false;if(POL.beam)POL.beam.visible=false;PODG.visible=false;van.visible=true;if(RG)RG.visible=false;if(OWG)OWG.visible=false;heliTo(0);cur=city;$('garage').hidden=true;$('result').hidden=true;$('menu').hidden=false;showHud(false,false);$('rank').hidden=true;for(const b of bots)b.m.visible=false;reticle.visible=arc.visible=false;engineSnd(false,0);syncMenu();}
-function syncMenu(){document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===SET.mode));document.querySelectorAll('[data-bots]').forEach(b=>b.classList.toggle('on',+b.dataset.bots===SET.bots));
+function toMenu(){PAUSED=false;$('pause').hidden=true;state='menu';for(const c of POL.cops)c.m.visible=false;if(POL.G)POL.G.visible=false;if(POL.beam)POL.beam.visible=false;PODG.visible=false;van.visible=true;if(RG)RG.visible=false;if(OWG)OWG.visible=false;heliTo(0);cur=city;$('garage').hidden=true;$('result').hidden=true;$('menu').hidden=false;showHud(false,false);$('rank').hidden=true;for(const b of bots)b.m.visible=false;reticle.visible=arc.visible=false;engineSnd(false,0);syncMenu();}
+function syncMenu(){{const m=SET.mode,riv=m==='manual'||m==='expressa'||m==='corrida';$('o-bots').hidden=$('o-diff').hidden=!riv;$('o-stars').hidden=m!=='policia';$('o-none').hidden=m!=='livre';$('vehname').textContent=VKN[SET.van.kind];$('go').textContent=m==='corrida'?'Correr':m==='livre'?'Explorar':m==='policia'?'Fugir':'Jogar';}document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===SET.mode));document.querySelectorAll('[data-bots]').forEach(b=>b.classList.toggle('on',+b.dataset.bots===SET.bots));
   document.querySelectorAll('[data-diff]').forEach(b=>b.classList.toggle('on',+b.dataset.diff===SET.diff));document.querySelectorAll('.mdesc').forEach(e=>e.textContent=SET.mode==='policia'?'Fuga da polícia: despiste as viaturas, troque a pintura numa oficina Pinte & Fuja e fuja das ilhas pela ponte do continente ou pelo porto. Online: equipes Vermelha e Dourada fogem, Azul e Verde são a polícia.':SET.mode==='corrida'?'Corrida: um percurso sorteado pelas ruas e pela Rodovia MF, com checkpoints, adversários e pódio na Praça MF.':SET.mode==='livre'?'Mundo aberto: explore as Ilhas MF, descubra os pontos turísticos e entre nas bandeiras roxas para correr.':SET.mode==='expressa'?'Expressa: a van não para. Mire com o mouse e arremesse as caixas nos alvos dos clientes espalhados pela cidade. Na dupla online, o copiloto arremessa.':'Manual: dirija até a casa do cliente e descarregue as caixas a pé, em dupla, até a varanda.');
   document.querySelectorAll('[data-diff]').forEach(b=>b.disabled=SET.bots===0);document.querySelectorAll('[data-stars]').forEach(b=>b.classList.toggle('on',+b.dataset.stars===SET.stars));}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{SET.mode=b.dataset.mode;saveSet();syncMenu();lobbyDirty=true;if(NET.online)pres({md:SET.mode,mdT:Date.now()});});
@@ -1615,12 +1615,22 @@ document.querySelectorAll('[data-stars]').forEach(b=>b.onclick=()=>{SET.stars=+b
 document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{SET.diff=+b.dataset.diff;saveSet();syncMenu();});
 
 /* ======================= FLOW ======================= */
-let state='menu',cur=city,last=performance.now(),bannerT=0;
+let state='menu',cur=city,last=performance.now(),bannerT=0,PAUSED=false;
+const MODEN={manual:'Entrega manual',expressa:'Entrega expressa',corrida:'Corrida',livre:'Mundo aberto',policia:'Fuga da polícia'};
+function sndLbl(){$('p-snd').textContent='Som: '+(AU.mute?'desligado':'ligado');}
+function pauseGame(on){if(on&&(!/drive|carry|podium|polend/.test(state)||!$('result').hidden))return;if(!on&&!PAUSED)return;PAUSED=on;$('pause').hidden=!on;
+  if(on){for(const c in keys)keys[c]=false;engineSnd(false,0);$('pinfo').textContent=(MODEN[MODE]||'')+(NET.online?' · online: a partida continua rodando':'');$('p-re').hidden=NET.online;$('p-quit').textContent=NET.online?'Sair da sala':'Sair para o menu';$('p-ctrlbox').hidden=true;sndLbl();$('p-go').focus();}}
+$('pbtn').onclick=()=>pauseGame(true);$('p-go').onclick=()=>pauseGame(false);
+$('p-re').onclick=()=>{pauseGame(false);if(NET.online)return;if(PAINT)endPaint();if(MODE!==SET.mode&&!(SET.mode==='livre'&&MODE==='corrida'))MODE=SET.mode;startDrive();};
+$('p-ctrl').onclick=()=>{const b=$('p-ctrlbox');if(!b.innerHTML)b.innerHTML=document.querySelector('#pane-ctrl .ctrl').innerHTML;b.hidden=!b.hidden;};
+$('p-snd').onclick=()=>{toggleMute();sndLbl();};
+$('p-quit').onclick=()=>{pauseGame(false);const on=NET.online;toMenu();if(on)leaveRoom();};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));for(const t of['play','online','ctrl'])$('pane-'+t).hidden=t!==b.dataset.tab;});
 function fmt(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
 function pop(t){const d=document.createElement('div');d.textContent=t;$('pops').appendChild(d);setTimeout(()=>d.remove(),1300);}
 function banner(t,s){$('banner').textContent='';const a=document.createElement('div');a.textContent=t;$('banner').appendChild(a);if(s){const b=document.createElement('div');b.style.cssText='font:800 20px Rubik,sans-serif;color:#fff7ea';b.textContent=s;$('banner').appendChild(b);}$('banner').style.opacity=1;bannerT=2;}
-function showHud(v,gps){['tl','tr','bl'].forEach(i=>$(i).hidden=!v);$('gps').hidden=!gps;}
-function startDrive(){city.remove(van);van=vanModel(myCfg());city.add(van);resetDrive();resetExpress();raceT=0;makeBots();$('garage').hidden=true;cdT=3.2;cur=city;state='drive';$('menu').hidden=true;$('result').hidden=true;$('lobby').hidden=true;showHud(true,true);lastIcon='';routeT=0;
+function showHud(v,gps){['tl','tr','bl','sp','pbtn'].forEach(i=>$(i).hidden=!v);$('sp').classList.toggle('txt',state==='carry');if(!v||!PO())$('wanted').hidden=true;$('gps').hidden=!gps;}
+function startDrive(){PAUSED=false;$("pause").hidden=true;city.remove(van);van=vanModel(myCfg());city.add(van);resetDrive();resetExpress();raceT=0;makeBots();$('garage').hidden=true;cdT=3.2;cur=city;state='drive';$('menu').hidden=true;$('result').hidden=true;$('lobby').hidden=true;showHud(true,true);lastIcon='';routeT=0;
   $('phase').textContent=XP()?(NET.online?'Corrida · Expressa':'Entrega Expressa'):NET.online?'Corrida · '+VKN[SET.van.kind]:'Fase 1 · '+VKN[SET.van.kind];$('b1l').textContent='Integridade da carga';$('intb').style.background='#3ee0c0';$('b2l').textContent='Nitro';banner('PREPARA','');raceSetup();}
 function startCarry(){engineSnd(false,0);reticle.visible=arc.visible=false;buildYard(ROUND.seed*31+7);cur=yard;state='carry';cTime=0;tt=0;dropsN=0;pac=100;NET.myDr=0;NET.pdr=0;if(NET.online)pres({ph:'carry',dr:0,c:null,h:null,gr:null,bx:null});
   const tc=NET.online?TEAMC[Math.max(0,NET.team)]:null;dressPl(tc?[tc,tc]:[TEAMC[0],TEAMC[1]]);resetCarry();cpos.set(OX,17,-15);showHud(true,false);fxg.clearRect(0,0,fxc.width,fxc.height);
@@ -1650,7 +1660,7 @@ $('mk').disabled=$('join').disabled=true;
 addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(NET.lobby&&state==='menu'&&/^sala-[a-z0-9]{3,12}$/.test(h)&&h!==NET.code){$('code').value=h;joinRoom(h);}});
 let uiT=0;
 spawnAir();buildCity(Date.now());resetDrive();
-function loop(now){const dt=Math.min(0.033,(now-last)/1000);last=now;
+function loop(now){if(PAUSED&&!NET.online){last=now;ren.render(cur,cam);requestAnimationFrame(loop);return;}const dt=Math.min(0.033,(now-last)/1000);last=now;
   if(state==='drive')updDrive(dt);else if(state==='carry')updCarry(dt);else if(state==='podium')updPodium(dt);else if(state==='paint')updPaint(dt);else if(state==='polend')updPolEnd(dt);
   else if(state==='garage'){updTraffic(dt);garA+=dt*0.35;const vx=(DEP.i+1)*P,vz=DEP.j*P;for(const c of traffic)if(Math.abs(c.x-vx)<40&&Math.abs(c.z-vz)<40)c.m.visible=false;van.position.set(vx,0,vz);van.rotation.set(0,0.6,0);const nw=innerWidth<700;
     const R0=nw?13.5:16,cx=vx+Math.sin(garA)*R0,cz=vz+Math.cos(garA)*R0,fx=-Math.sin(garA),fz=-Math.cos(garA),kk=nw?0:4.6;cam.position.set(cx,nw?7:6,cz);cam.lookAt(vx+fz*kk,nw?-4.5:2.4,vz-fx*kk);cam.fov=nw?82:50;cam.updateProjectionMatrix();sun(city,vx,vz);

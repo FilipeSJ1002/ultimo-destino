@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Último Destino</title>
-<meta name="description" content="Corrida de entregas cooperativa: dirija a van a toda velocidade pela cidade e descarregue as encomendas em dupla antes das outras equipes.">
+<meta name="description" content="Entregas, corridas e fugas da polícia nas Ilhas MF, no navegador, sozinho ou online.">
 <meta name="theme-color" content="#2a1838">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1838'/%3E%3Crect x='12' y='18' width='40' height='32' rx='3' fill='%23ffb320'/%3E%3Cpath d='M12 28h40M28 18v10h8V18' stroke='%232a1838' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,12 +15,13 @@
 <body><canvas id="c"></canvas><canvas id="fx"></canvas>
 
 <div class="hud" id="tl" hidden><div class="phase" id="phase">Fase 1 · Van</div><div class="obj" id="obj"></div></div>
-<div class="hud" id="tr" hidden><div class="big" id="timer">0:00</div><div id="sub"></div></div>
+<div class="hud" id="tr" hidden><div class="tlab">Tempo</div><div class="big" id="timer">0:00</div><div id="sub"></div><div id="wanted" hidden></div></div>
+<button id="pbtn" hidden aria-label="Pausar">❚❚</button>
 <div class="hud" id="bl" hidden>
   <div class="lbl"><span id="b1l">Integridade da carga</span><span id="intv">100%</span></div><div class="bar"><i id="intb"></i></div>
   <div class="lbl"><span id="b2l">Nitro</span><span id="b2v"></span></div><div class="bar"><i id="b2b"></i></div>
-  <div class="big" id="spd">0</div>
 </div>
+<div class="hud" id="sp" hidden><div class="dial" id="dial"></div><div class="spv"><div class="big" id="spd">0</div><small>km/h</small></div></div>
 <div id="gps" hidden>
   <div id="turn"><canvas id="ticon" width="92" height="92"></canvas><div><div id="tdist">—</div><div id="ttext">Calculando rota</div></div></div>
   <canvas id="mm" width="380" height="380"></canvas>
@@ -29,30 +30,44 @@
 <div class="hud" id="rank" hidden></div>
 <div id="banner"></div><div id="pops"></div>
 
-<div class="screen" id="menu">
-  <div class="card">
-    <h1>Último Destino<small>Corrida de entregas</small></h1>
-    <p>Bem-vindo às Ilhas MF: a Ilha M e a Ilha F, ligadas por pontes, cercadas por uma rodovia com saídas numeradas, praia, o Morro da Cruz e o letreiro MF na Praia do Amor. Cada partida sorteia as ruas de novo. Escolha o veículo na garagem e dispute contra bots ou contra os amigos.</p>
-    <div class="setup">
-      <div><b>Modo de jogo</b><div class="seg"><button data-mode="manual">Manual</button><button data-mode="expressa">Expressa</button><button data-mode="corrida">Corrida</button><button data-mode="livre">Mundo aberto</button><button data-mode="policia">Fuga da polícia</button></div><p class="mdesc note"></p></div>
-      <div><b>Bots rivais</b><div class="seg"><button data-bots="0">0</button><button data-bots="1">1</button><button data-bots="2">2</button><button data-bots="3">3</button></div>
-        <b>Nível dos rivais</b><div class="seg"><button data-diff="0">Estagiário</button><button data-diff="1">Motoboy</button><button data-diff="2">Lenda do Asfalto</button></div>
-        <b>Estrelas de procurado (Fuga)</b><div class="seg"><button data-stars="1">1★</button><button data-stars="2">2★</button><button data-stars="3">3★</button><button data-stars="4">4★</button><button data-stars="5">5★</button></div></div>
-    </div>
-    <div class="modes">
-      <div class="mode"><b>Local</b><p>Sozinho ou em dupla no mesmo teclado, contra os bots.</p><div class="row"><button id="go">Jogar</button><button id="gar" class="ghost sm">Garagem</button></div></div>
-      <div class="mode"><b>Corrida online</b><p>Até 4 duplas, cada uma no seu computador, entrando pelo link da sala.</p>
-        <label for="nick">Seu apelido<input id="nick" maxlength="14" autocomplete="off"></label>
-        <div class="row"><button id="mk" class="sm">Criar sala</button><input id="code" placeholder="sala-xxxxx" autocomplete="off" aria-label="Código da sala"><button id="join" class="ghost sm">Entrar</button></div>
-        <p id="netmsg" class="note">Conectando…</p></div>
-    </div>
-    <div class="ctrl">
+<div class="screen menu" id="menu">
+  <div class="mwrap">
+    <header class="brand"><div class="logo">Último<br>Destino</div><div class="tag">Ilhas <span>MF</span> · entregas, corridas e fugas</div></header>
+    <nav class="tabs" role="tablist"><button data-tab="play" class="on" role="tab">Jogar</button><button data-tab="online" role="tab">Online</button><button data-tab="ctrl" role="tab">Controles</button></nav>
+    <section class="pane" id="pane-play">
+      <div class="modegrid"><button data-mode="manual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4z M4 8l8 4 8-4 M12 12v9"/></svg><b>Manual</b><i>Leve e descarregue a pé</i></button><button data-mode="expressa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><b>Expressa</b><i>Arremesse com o veículo andando</i></button><button data-mode="corrida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4 M5 4h13l-3 4 3 4H5"/></svg><b>Corrida</b><i>Percurso sorteado e pódio</i></button><button data-mode="livre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><b>Mundo aberto</b><i>Explore as Ilhas MF</i></button><button data-mode="policia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18v-5a6 6 0 0112 0v5z M4 18h16v3H4z M12 3v2 M4.5 6.5l1.5 1.5 M19.5 6.5L18 8"/></svg><b>Fuga da polícia</b><i>Despiste, pinte e fuja</i></button></div>
+      <p class="mdesc note"></p>
+      <div class="opts">
+        <div class="opt" id="o-bots"><b>Bots rivais</b><div class="seg"><button data-bots="0">0</button><button data-bots="1">1</button><button data-bots="2">2</button><button data-bots="3">3</button></div></div>
+        <div class="opt" id="o-diff"><b>Nível dos rivais</b><div class="seg"><button data-diff="0">Estagiário</button><button data-diff="1">Motoboy</button><button data-diff="2">Lenda do Asfalto</button></div></div>
+        <div class="opt" id="o-stars"><b>Estrelas de procurado</b><div class="seg stars"><button data-stars="1">★</button><button data-stars="2">★★</button><button data-stars="3">★★★</button><button data-stars="4">★★★★</button><button data-stars="5">★★★★★</button></div></div>
+        <p class="note" id="o-none">Sem rivais: dirija à vontade, descubra os pontos turísticos e entre nas bandeiras roxas para correr.</p>
+      </div>
+      <div class="cta"><button id="go">Jogar</button><button id="gar" class="ghost"><span>Garagem</span><small id="vehname"></small></button></div>
+    </section>
+    <section class="pane" id="pane-online" hidden>
+      <p>Até 4 equipes de 2, cada pessoa no seu computador, entrando pelo link da sala. O modo é escolhido no lobby.</p>
+      <label for="nick">Seu apelido<input id="nick" maxlength="14" autocomplete="off"></label>
+      <div class="row"><button id="mk" class="sm">Criar sala</button><input id="code" placeholder="sala-xxxxx" autocomplete="off" aria-label="Código da sala"><button id="join" class="ghost sm">Entrar</button></div>
+      <p id="netmsg" class="note">Conectando…</p>
+    </section>
+    <section class="pane" id="pane-ctrl" hidden>
+      <div class="ctrl">
       <div><b>Van</b><kbd>W A S D</kbd> dirige · <kbd>Shift</kbd> nitro · <kbd>Espaço</kbd> drift · <kbd>H</kbd> buzina · <kbd>M</kbd> som · <kbd>G</kbd> grafo do GPS.</div>
       <div><b>Expressa</b>Mire com o <kbd>mouse</kbd> e <kbd>clique</kbd> pra arremessar a caixa no alvo do cliente, com a van andando. <kbd>F</kbd> arremessa sozinho no alvo mais perto, com menos precisão. Caixas acabaram? Volte ao depósito. Online: o motorista dirige e o copiloto arremessa.</div>
       <div><b>Caixas</b>Local: <kbd>W A S D</kbd> + <kbd>E</kbd> e <kbd>← ↑ → ↓</kbd> + <kbd>Enter</kbd> pegam e soltam. Online: cada um anda com <kbd>W A S D</kbd> ou setas e pega com <kbd>E</kbd>.</div>
-      <div><b>Corrida e fuga</b>Corrida: passe pelos pórticos de checkpoint. Fuga: suma da vista da polícia, troque a pintura numa oficina Pinte &amp; Fuja e saia das ilhas pelo pedágio ou pelo porto. <kbd>Esc</kbd> volta ao menu.</div>
+      <div><b>Corrida e fuga</b>Corrida: passe pelos pórticos de checkpoint. Fuga: suma da vista da polícia, troque a pintura numa oficina Pinte &amp; Fuja e saia das ilhas pelo pedágio ou pelo porto. <kbd>Esc</kbd> ou <kbd>P</kbd> pausa o jogo.</div>
       <div><b>Regras</b>Caixa grande: não estiquem nem apertem. A frágil quebra se cair. <kbd>R</kbd> volta pra van.</div>
     </div>
+    </section>
+  </div>
+</div>
+<div class="screen" id="pause" hidden>
+  <div class="card pcard">
+    <h1>Pausa<small id="pinfo"></small></h1>
+    <div class="pmenu"><button id="p-go">Continuar</button><button id="p-re" class="ghost">Reiniciar</button><button id="p-ctrl" class="ghost">Controles</button><button id="p-snd" class="ghost">Som: ligado</button><button id="p-quit" class="ghost">Sair para o menu</button></div>
+    <div id="p-ctrlbox" class="ctrl" hidden></div>
+    <p class="note"><kbd>Esc</kbd> volta para o jogo</p>
   </div>
 </div>
 <div class="screen" id="lobby" hidden>

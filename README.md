@@ -42,7 +42,7 @@ No online, a semente é o horário em que alguém clicou em **Começar corrida**
 | Van | `W A S D` ou setas, `Shift` nitro, `Espaço` drift, `H` buzina | Motorista dirige, copiloto segura `Shift` pro nitro |
 | Expressa | Mouse mira, clique arremessa, `F` arremessa sozinho | O copiloto mira e arremessa |
 | Caixas | Jogador 1 `W A S D` + `E`, jogador 2 setas + `Enter` | Cada um anda com `W A S D` ou setas e pega com `E` |
-| Outros | `Esc` volta ao menu, `R` reinicia (na entrega, volta pra van), `G` mostra o grafo do GPS, `M` som | |
+| Outros | `Esc` ou `P` pausa (continuar, reiniciar, controles, som, sair), `R` reinicia (na entrega, volta pra van), `G` mostra o grafo do GPS, `M` som | |
 
 ### Corrida online
 1. Em **Corrida online**, clique em **Criar sala**.
