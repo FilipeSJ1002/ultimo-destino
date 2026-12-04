@@ -1,11 +1,19 @@
 # Último Destino
 
-Party game cooperativo de entregas, jogado no navegador. Cada dupla dirige a própria van a toda velocidade por uma cidade sorteada e disputa contra bots ou contra outras duplas online.
+Party game de entregas, corridas e fugas, jogado no navegador, nas **Ilhas MF**: a Ilha M e a Ilha F, ligadas por pontes e cercadas pela Rodovia MF, uma rodovia em anel com saídas numeradas, praia, o Morro da Cruz (com uma cruz gigante no topo), farol, porto da balsa, pedágio para o continente e o letreiro **MF** iluminado na Praia do Amor. Aviões e helicópteros cruzam o céu.
 
-## Modos de entrega
+## Modos de jogo
 
 - **Manual:** siga o GPS até a casa do cliente e descarregue as encomendas a pé até a varanda. Caixa pequena vai na mão de um, caixa grande só com os dois, a frágil quebra se cair.
 - **Expressa:** a van não para. Sete clientes ficam espalhados pela cidade, cada um com um alvo na calçada. Mire com o mouse e clique para arremessar a caixa com a van em movimento (`F` arremessa sozinho no alvo mais perto, com menos precisão). Quanto mais rápido, mais a mira espalha. Acabaram as caixas? Volte ao depósito para recarregar. O GPS sempre leva ao cliente mais perto que falta. Na dupla online, o motorista só dirige e o copiloto arremessa; jogando sozinho, você faz as duas coisas.
+
+- **Corrida:** cada partida sorteia um percurso: um circuito urbano por ruas, retas e curvas da cidade, um trecho da Rodovia MF da saída N até a primeira, segunda ou terceira saída seguinte, ou a volta completa no anel. Os pórticos de checkpoint mostram o caminho, o GPS segue o traçado, um jato passa rasante na largada e o helicóptero da TV acompanha. No fim, os três primeiros sobem no **pódio na Praça MF**, em frente ao letreiro, com fogos.
+- **Mundo aberto:** dirija livremente pelas ilhas e descubra os pontos turísticos (Letreiro MF, Morro da Cruz, Farol, pontes, Pedágio, Porto, Túnel, Looping…). O progresso fica salvo no navegador. As bandeiras roxas espalhadas pela cidade começam uma corrida na hora.
+- **Fuga da polícia:** você começa procurado, com 1 a 5 estrelas (mais estrelas = mais viaturas, mais rápidas e enxergando mais longe; com 4 ou mais, um helicóptero te segue com holofote). Saia do campo de visão das viaturas (prédios bloqueiam a visão) até a busca acabar. Depois de despistar, passe devagar por uma oficina **Pinte & Fuja** e mude pelo menos duas coisas (cor, faixas, adesivo, teto): aí a descrição não bate mais. Para vencer, saia das ilhas pela ponte do pedágio (leste) ou pelo porto da balsa (oeste). Enquanto a polícia estiver atrás de você, as barreiras policiais fecham essas saídas, e a barreira reconhece um carro com a descrição antiga. Se uma viatura te cercar parado por 3 segundos (ou o carro for destruído), você é preso. Online: as equipes Vermelha e Dourada fogem, Azul e Verde são a polícia; o fugitivo só aparece no mapa da polícia quando alguém da polícia está vendo ele. Sem policiais humanos, as viaturas são bots.
+
+## Veículos
+
+Na garagem dá para escolher entre **van**, **esportivo**, **camionete** e **moto**, cada um com aceleração, velocidade, curva, aderência e resistência diferentes, e todos personalizáveis.
 
 ## Bots rivais
 
@@ -34,12 +42,12 @@ No online, a semente é o horário em que alguém clicou em **Começar corrida**
 | Van | `W A S D` ou setas, `Shift` nitro, `Espaço` drift, `H` buzina | Motorista dirige, copiloto segura `Shift` pro nitro |
 | Expressa | Mouse mira, clique arremessa, `F` arremessa sozinho | O copiloto mira e arremessa |
 | Caixas | Jogador 1 `W A S D` + `E`, jogador 2 setas + `Enter` | Cada um anda com `W A S D` ou setas e pega com `E` |
-| Outros | `R` reinicia (na entrega, volta pra van), `G` mostra o grafo do GPS, `M` som | |
+| Outros | `Esc` volta ao menu, `R` reinicia (na entrega, volta pra van), `G` mostra o grafo do GPS, `M` som | |
 
 ### Corrida online
 1. Em **Corrida online**, clique em **Criar sala**.
 2. Mande o link (`…/#sala-xxxxx`) pros amigos.
-3. Até 4 equipes de 2 escolhem as vagas no lobby. O modo (Manual ou Expressa) é escolhido no próprio lobby e vale para a sala toda; qualquer um pode clicar em **Começar corrida**.
+3. Até 4 equipes de 2 escolhem as vagas no lobby. O modo (Manual, Expressa, Corrida, Mundo aberto ou Fuga da polícia) é escolhido no próprio lobby e vale para a sala toda; qualquer um pode clicar em **Começar corrida**.
 
 ## Estrutura
 

@@ -34,9 +34,10 @@
     <h1>Último Destino<small>Corrida de entregas</small></h1>
     <p>Bem-vindo às Ilhas MF: a Ilha M e a Ilha F, ligadas por pontes, cercadas por uma rodovia com saídas numeradas, praia, o Morro da Cruz e o letreiro MF na Praia do Amor. Cada partida sorteia as ruas de novo. Escolha o veículo na garagem e dispute contra bots ou contra os amigos.</p>
     <div class="setup">
-      <div><b>Modo de jogo</b><div class="seg"><button data-mode="manual">Manual</button><button data-mode="expressa">Expressa</button><button data-mode="corrida">Corrida</button><button data-mode="livre">Mundo aberto</button></div><p class="mdesc note"></p></div>
+      <div><b>Modo de jogo</b><div class="seg"><button data-mode="manual">Manual</button><button data-mode="expressa">Expressa</button><button data-mode="corrida">Corrida</button><button data-mode="livre">Mundo aberto</button><button data-mode="policia">Fuga da polícia</button></div><p class="mdesc note"></p></div>
       <div><b>Bots rivais</b><div class="seg"><button data-bots="0">0</button><button data-bots="1">1</button><button data-bots="2">2</button><button data-bots="3">3</button></div>
-        <b>Nível dos rivais</b><div class="seg"><button data-diff="0">Estagiário</button><button data-diff="1">Motoboy</button><button data-diff="2">Lenda do Asfalto</button></div></div>
+        <b>Nível dos rivais</b><div class="seg"><button data-diff="0">Estagiário</button><button data-diff="1">Motoboy</button><button data-diff="2">Lenda do Asfalto</button></div>
+        <b>Estrelas de procurado (Fuga)</b><div class="seg"><button data-stars="1">1★</button><button data-stars="2">2★</button><button data-stars="3">3★</button><button data-stars="4">4★</button><button data-stars="5">5★</button></div></div>
     </div>
     <div class="modes">
       <div class="mode"><b>Local</b><p>Sozinho ou em dupla no mesmo teclado, contra os bots.</p><div class="row"><button id="go">Jogar</button><button id="gar" class="ghost sm">Garagem</button></div></div>
@@ -49,6 +50,7 @@
       <div><b>Van</b><kbd>W A S D</kbd> dirige · <kbd>Shift</kbd> nitro · <kbd>Espaço</kbd> drift · <kbd>H</kbd> buzina · <kbd>M</kbd> som · <kbd>G</kbd> grafo do GPS.</div>
       <div><b>Expressa</b>Mire com o <kbd>mouse</kbd> e <kbd>clique</kbd> pra arremessar a caixa no alvo do cliente, com a van andando. <kbd>F</kbd> arremessa sozinho no alvo mais perto, com menos precisão. Caixas acabaram? Volte ao depósito. Online: o motorista dirige e o copiloto arremessa.</div>
       <div><b>Caixas</b>Local: <kbd>W A S D</kbd> + <kbd>E</kbd> e <kbd>← ↑ → ↓</kbd> + <kbd>Enter</kbd> pegam e soltam. Online: cada um anda com <kbd>W A S D</kbd> ou setas e pega com <kbd>E</kbd>.</div>
+      <div><b>Corrida e fuga</b>Corrida: passe pelos pórticos de checkpoint. Fuga: suma da vista da polícia, troque a pintura numa oficina Pinte &amp; Fuja e saia das ilhas pelo pedágio ou pelo porto. <kbd>Esc</kbd> volta ao menu.</div>
       <div><b>Regras</b>Caixa grande: não estiquem nem apertem. A frágil quebra se cair. <kbd>R</kbd> volta pra van.</div>
     </div>
   </div>
@@ -58,7 +60,7 @@
     <h1 id="lcode">Sala</h1>
     <p>Mande o link pros amigos. É só abrir no navegador do computador, sem conta nem instalação.</p>
     <div class="row"><code id="llink"></code><button id="copy" class="ghost sm">Copiar link</button></div>
-    <div class="setup"><div><b>Modo de jogo</b><div class="seg"><button data-mode="manual">Manual</button><button data-mode="expressa">Expressa</button><button data-mode="corrida">Corrida</button><button data-mode="livre">Mundo aberto</button></div><p class="mdesc note"></p></div></div>
+    <div class="setup"><div><b>Modo de jogo</b><div class="seg"><button data-mode="manual">Manual</button><button data-mode="expressa">Expressa</button><button data-mode="corrida">Corrida</button><button data-mode="livre">Mundo aberto</button><button data-mode="policia">Fuga da polícia</button></div><p class="mdesc note"></p></div></div>
     <div class="teams" id="teams"></div>
     <div class="row"><button id="start">Começar corrida</button><button id="leave" class="ghost sm">Sair da sala</button></div>
     <p class="note">O modo escolhido por quem clicar em Começar vale pra sala toda. Cada dupla tem um motorista (dirige a van) e um copiloto (nitro no Manual, arremesso na Expressa). Na entrega, os dois carregam caixas. Uma pessoa sozinha numa equipe controla os dois. Clique numa vaga pra trocar de equipe.</p>

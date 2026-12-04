@@ -74,6 +74,12 @@ Os dois modos são corridas: contra até 3 bots no local, ou contra até 4 dupla
 
 ---
 
+## 2b. Modos além da entrega (Ilhas MF)
+
+- **Corrida:** percurso gerado com a semente da partida: passeio aleatório pelas avenidas (prefere retas longas, mas vira), ou entrada na Rodovia MF por uma saída e saída na 1ª, 2ª ou 3ª saída seguinte, ou volta completa no anel. Na rodovia o traçado fica na pista da direita (o canteiro é muro). Checkpoints a cada ~260 m, bots seguem o traçado, pódio na Praça MF com os três primeiros.
+- **Mundo aberto:** pontos turísticos para descobrir (salvos no navegador) e 5 bandeiras de corrida sorteadas.
+- **Fuga da polícia:** estrelas de 1 a 5 definem quantidade, velocidade e alcance de visão das viaturas (e helicóptero a partir de 4). Linha de visão numa grade de ocupação de 8 m feita a partir dos prédios. Estados: perseguição → busca (vão até a última posição conhecida) → calmo (patrulha). Oficinas Pinte & Fuja trocam a aparência; com 2 ou mais diferenças da descrição a polícia só reconhece de muito perto. Saídas: pedágio do continente e porto, com barreiras policiais. Online: Vermelha/Dourada fogem, Azul/Verde caçam.
+
 ## 3. Mapas e endereços
 
 Cada mapa tem uma rota de direção diferente e um quintal de entrega com mecânica própria.
