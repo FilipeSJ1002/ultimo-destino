@@ -53,8 +53,8 @@ Os dois modos são corridas: contra até 3 bots no local, ou contra até 4 dupla
 - Física arcade: aceleração forte, velocidade máxima altíssima, drift no freio de mão, **nitro**, rampas e saltos.
 - As caixas vão amarradas no teto e no baú. Batidas, saltos e capotadas reduzem a **Integridade da Carga**.
 - Trânsito com semáforos, carros, ônibus e pedestres que atravessam na faixa (os carros esperam; a van leva um susto e perde um pouco de integridade se chegar perto).
-- Cidade sorteada a cada partida (10×10 quarteirões): rio com pontes e uma **ponte quebrada** que só se atravessa pulando, **morro com túnel**, **loopings** que dão nitro (com a faixa interditada para o trânsito), **pontes levadiças** que abrem para os barcos (dá para pular na subida), latas de nitro nas ruas, rampas, parques, becos, montanhas no horizonte e balões. Cair na água chama o guincho e custa integridade.
-- Depósito e cliente também são sorteados e ficam longe um do outro. A meta de tempo vem do tamanho da rota.
+- Mapa sorteado a cada partida (16×16 quarteirões): **duas cidades** separadas por serra + rio + serra, com estrada na beira do rio dos dois lados. Só 4 travessias: **ponte**, **ponte levadiça**, **vau** (atravessa a água devagar, espirrando) e **ponte quebrada** com rampa. Nas outras ruas a serra tem túneis "proibido vans" por onde só o trânsito passa. O cliente mora sempre na outra cidade. Também há **morro com túnel**, **loopings** que dão nitro (com a faixa interditada para o trânsito), a **ponte levadiça** abre para os barcos (dá para pular na subida), latas de nitro nas ruas, rampas, parques, becos, montanhas no horizonte e balões. Cair na água chama o guincho e custa integridade.
+- Depósito e cliente também são sorteados, sempre em cidades diferentes. A meta de tempo vem do tamanho da rota.
 - GPS em grafo: cruzamentos e becos são vértices, os trechos de rua são arestas, e a rota sai de um Dijkstra feito a partir do destino.
 - Online: o motorista dirige e o copiloto controla o nitro.
 
