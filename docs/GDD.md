@@ -155,3 +155,10 @@ Cada mapa tem uma rota de direção diferente e um quintal de entrega com mecân
 - **Assinatura do cliente:** minijogo de desenhar a assinatura no fim.
 - **Transportadora rival:** outra equipe pode roubar caixas da sua pilha.
 - **Foto da entrega:** foto automática do caos com a cliente sorrindo, pronta pra compartilhar.
+
+## 2c. Passe de diversão (v4)
+- **Polícia dinâmica:** as estrelas escolhidas no menu são só as iniciais. Uma perseguição longa, batidas em viaturas, trânsito atingido e bloqueios furados fazem as estrelas subirem; ficar fora da vista faz com que caiam. Com mais estrelas vêm mais viaturas (2/3/5/7/9) e viaturas mais rápidas; o helicóptero entra a partir de 4★ e os bloqueios na estrada a partir de 3★.
+- **IA policial:** algumas viaturas perseguem e outras interceptam (vão para onde você estará). Na busca, varrem um raio crescente em torno do último ponto em que você foi visto. Sem pista sua, patrulham setores e guardam as saídas da cidade.
+- **Rivais de corrida:** chegam à velocidade de topo do veículo e usam elástico: aceleram quando ficam para trás e aliviam quando estão na frente.
+- **Corridas mais curtas:** circuito urbano de 2 a 3 km e trechos mistos menores; a volta completa no anel ficou mais rara.
+- **Direção:** drift, quase-batida no trânsito e vácuo atrás dos rivais dão nitro. As batidas têm mais tremor e faíscas.

@@ -2,6 +2,9 @@
 
 Party game de entregas, corridas e fugas, jogado no navegador, nas **Ilhas MF**: a Ilha M e a Ilha F, ligadas por pontes e cercadas pela Rodovia MF, uma rodovia em anel com saídas numeradas, praia, o Morro da Cruz (com uma cruz gigante no topo), farol, porto da balsa, pedágio para o continente e o letreiro **MF** iluminado na Praia do Amor. Aviões e helicópteros cruzam o céu.
 
+- Fuga da polícia: estrelas sobem e descem durante a partida, com reforços, bloqueios e patrulhas.
+- Drift, quase-batida e vácuo recarregam o nitro.
+
 ## Modos de jogo
 
 - **Manual:** siga o GPS até a casa do cliente e descarregue as encomendas a pé até a varanda. Caixa pequena vai na mão de um, caixa grande só com os dois, a frágil quebra se cair.
