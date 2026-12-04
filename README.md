@@ -2,9 +2,6 @@
 
 Party game de entregas, corridas e fugas, jogado no navegador, nas **Ilhas MF**: a Ilha M e a Ilha F, ligadas por pontes e cercadas pela Rodovia MF, uma rodovia em anel com saídas numeradas, praia, o Morro da Cruz (com uma cruz gigante no topo), farol, porto da balsa, pedágio para o continente e o letreiro **MF** iluminado na Praia do Amor. Aviões e helicópteros cruzam o céu.
 
-- Fuga da polícia: estrelas sobem e descem durante a partida, com reforços, bloqueios e patrulhas.
-- Drift, quase-batida e vácuo recarregam o nitro.
-
 ## Modos de jogo
 
 - **Manual:** siga o GPS até a casa do cliente e descarregue as encomendas a pé até a varanda. Caixa pequena vai na mão de um, caixa grande só com os dois, a frágil quebra se cair.
@@ -12,7 +9,9 @@ Party game de entregas, corridas e fugas, jogado no navegador, nas **Ilhas MF**:
 
 - **Corrida:** cada partida sorteia um percurso: um circuito urbano por ruas, retas e curvas da cidade, um trecho da Rodovia MF da saída N até a primeira, segunda ou terceira saída seguinte, ou a volta completa no anel. Os pórticos de checkpoint mostram o caminho, o GPS segue o traçado, um jato passa rasante na largada e o helicóptero da TV acompanha. No fim, os três primeiros sobem no **pódio na Praça MF**, em frente ao letreiro, com fogos.
 - **Mundo aberto:** dirija livremente pelas ilhas e descubra os pontos turísticos (Letreiro MF, Morro da Cruz, Farol, pontes, Pedágio, Porto, Túnel, Looping…). O progresso fica salvo no navegador. As bandeiras roxas espalhadas pela cidade começam uma corrida na hora.
-- **Fuga da polícia:** você começa procurado, com 1 a 5 estrelas (mais estrelas = mais viaturas, mais rápidas e enxergando mais longe; com 4 ou mais, um helicóptero te segue com holofote). Saia do campo de visão das viaturas (prédios bloqueiam a visão) até a busca acabar. Depois de despistar, passe devagar por uma oficina **Pinte & Fuja** e mude pelo menos duas coisas (cor, faixas, adesivo, teto): aí a descrição não bate mais. Para vencer, saia das ilhas pela ponte do pedágio (leste) ou pelo porto da balsa (oeste). Enquanto a polícia estiver atrás de você, as barreiras policiais fecham essas saídas, e a barreira reconhece um carro com a descrição antiga. Se uma viatura te cercar parado por 3 segundos (ou o carro for destruído), você é preso. Online: as equipes Vermelha e Dourada fogem, Azul e Verde são a polícia; o fugitivo só aparece no mapa da polícia quando alguém da polícia está vendo ele. Sem policiais humanos, as viaturas são bots.
+- **Fuga da polícia:** você começa procurado, com 1 a 5 estrelas iniciais. As estrelas sobem com uma perseguição longa, batidas em viaturas ou um bloqueio furado, e descem quando você some de vista. Com 3 ou mais estrelas, a polícia monta bloqueios na estrada à sua frente; reforços chegam fora da sua vista, algumas viaturas cortam caminho para te interceptar, e sem pista sua elas varrem a área onde você foi visto por último e patrulham as saídas (mais estrelas = mais viaturas, mais rápidas e enxergando mais longe; com 4 ou mais, um helicóptero te segue com holofote). Saia do campo de visão das viaturas (prédios bloqueiam a visão) até a busca acabar. Depois de despistar, passe devagar por uma oficina **Pinte & Fuja** e mude pelo menos duas coisas (cor, faixas, adesivo, teto): aí a descrição não bate mais. Para vencer, saia das ilhas pela ponte do pedágio (leste) ou pelo porto da balsa (oeste). Enquanto a polícia estiver atrás de você, as barreiras policiais fecham essas saídas, e a barreira reconhece um carro com a descrição antiga. Se uma viatura te cercar parado por 3 segundos (ou o carro for destruído), você é preso. Online: as equipes Vermelha e Dourada fogem, Azul e Verde são a polícia; o fugitivo só aparece no mapa da polícia quando alguém da polícia está vendo ele. Sem policiais humanos, as viaturas são bots.
+
+Em todos os modos, drift, quase-batida no trânsito e vácuo atrás dos rivais recarregam o nitro. Os rivais de corrida usam elástico.
 
 ## Veículos
 
